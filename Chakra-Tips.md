@@ -9,3 +9,20 @@ To fix this, pass portal-specific props to the tooltip to tell it what element i
     <Button onClick={fullscreenAction.toggle}>Toggle</Button>
 </Tooltip>
 ```
+
+## Token Generation for PNPM
+
+Unfortunately, this is something we can't fix on our end.
+
+To fix this, you can either:
+- Install the styled-system package
+- Specify the `--out` parameter, create a `d.ts` and use declaration merging
+
+```ts
+import { BaseThemeTypings } from "@chakra-ui/styled-system";
+import { Tokens } from "../path/to/d.ts"
+  
+declare module "@chakra-ui/styled-system" {
+    export interface CustomThemeTypings extends BaseThemeTypings, Tokens { }
+}
+```
