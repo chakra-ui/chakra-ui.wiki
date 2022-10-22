@@ -69,3 +69,5 @@ const Component = () => {
   );
 };
 ```
+
+> Working example: https://stackblitz.com/edit/nextjs-nk87b5?file=pages%2Findex.js
