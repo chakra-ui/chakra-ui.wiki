@@ -26,3 +26,46 @@ declare module "@chakra-ui/styled-system" {
     export interface CustomThemeTypings extends BaseThemeTypings, Tokens { }
 }
 ```
+
+## Composing Tooltip and Popover
+
+Due to the way `ref`s are forwarded in the Tooltip and Popover, you might run into issues where using the same button to show a tooltip and popover might not work.
+
+Here's how to work around that
+
+```jsx
+const ButtonWithTooltip = forwardRef((props, ref) => {
+  const { label, ...rest } = props;
+  return (
+    <Tooltip label={label}>
+      <IconButton
+        ref={ref}
+        size="sm"
+        aria-label={label}
+        icon={<AddIcon />}
+        {...rest}
+      />
+    </Tooltip>
+  );
+});
+
+const Component = () => {
+  return (
+    <Box padding="10">
+      <Popover>
+        <PopoverTrigger>
+          <ButtonWithTooltip label="Give Feedback" />
+        </PopoverTrigger>
+        <PopoverContent>
+          <PopoverArrow />
+          <PopoverCloseButton />
+          <PopoverHeader>Confirmation!</PopoverHeader>
+          <PopoverBody>
+            Are you sure you want to have that milkshake?
+          </PopoverBody>
+        </PopoverContent>
+      </Popover>
+    </Box>
+  );
+};
+```
