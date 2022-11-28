@@ -71,3 +71,21 @@ const Component = () => {
 ```
 
 > Working example: https://stackblitz.com/edit/nextjs-nk87b5?file=pages%2Findex.js
+
+
+## Scroll Selected Tab into view
+
+```ts
+function useScrollTabIntoView(index: number) {
+  const tablistRef = useRef<HTMLDivElement>();
+
+  useEffect(() => {
+    const selectedTab = tablistRef.current.querySelector(
+      "[role=tab][aria-selected]"
+    );
+    selectedTab?.scrollIntoView();
+  }, [index]);
+
+  return tablistRef;
+}
+```
